@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>【インクバトル】</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hud">
+        <div>
+          <p class="eyebrow">【インクバトル】</p>
+          <h1>ブキ性能で塗り勝て</h1>
+        </div>
+        <div class="stats">
+          <div><span id="coins">0</span><small>コイン</small></div>
+          <div><span id="paintRate">0%</span><small>塗り率</small></div>
+          <div><span id="enemyRate">0%</span><small>敵塗り</small></div>
+          <div><span id="timer">90</span><small>秒</small></div>
+          <div><span id="specialGauge">0%</span><small>SP</small></div>
+          <div><span id="koCount">0</span><small>撃破</small></div>
+        </div>
+      </header>
+
+      <section class="game-layout">
+        <aside class="panel">
+          <div class="tabs" role="tablist" aria-label="モード">
+            <button class="tab active" data-mode="offline" type="button">オフライン</button>
+            <button class="tab" data-mode="online" type="button">オンライン</button>
+          </div>
+
+          <section class="loadout">
+            <p class="section-title">装備</p>
+            <div class="item-row">
+              <span id="weaponIcon" class="item-icon">◆</span>
+              <div>
+                <strong id="weaponName">Splatter Mk.I</strong>
+                <small id="weaponDesc">標準シューター</small>
+              </div>
+            </div>
+            <div class="kit">
+              <div><b>サブ</b><span id="subName">Splat Bomb</span></div>
+              <div><b>スペシャル</b><span id="specialName">Ink Storm</span></div>
+            </div>
+            <div id="weaponBars" class="bars"></div>
+            <label class="picker">
+              武器選択
+              <select id="weaponSelect"></select>
+            </label>
+            <label class="picker">
+              ギア選択
+              <select id="gearSelect"></select>
+            </label>
+            <div class="item-row">
+              <span id="gearIcon" class="item-icon alt">◇</span>
+              <div>
+                <strong id="gearName">Runner Kicks</strong>
+                <small id="gearDesc">移動速度 +8%</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="gacha">
+            <p class="section-title">ガチャ</p>
+            <button id="weaponGacha" class="primary" type="button">武器ガチャ 30</button>
+            <button id="gearGacha" type="button">ギアガチャ 25</button>
+            <p id="gachaResult" class="result">武器ごとに射程、連射、燃費、サブ、スペシャルが違います。</p>
+          </section>
+
+          <section class="camera-box">
+            <p class="section-title">視点</p>
+            <div class="view-switch" role="group" aria-label="視点切り替え">
+              <button class="view active" data-view="third" type="button">3D追従</button>
+              <button class="view" data-view="shoulder" type="button">肩越し</button>
+              <button class="view" data-view="top" type="button">見下ろし</button>
+            </div>
+            <small id="cameraMode">3D追従: 地面の奥行きを強めた標準視点</small>
+          </section>
+
+          <section class="rule-box">
+            <p class="section-title">ルール</p>
+            <div class="rule-switch" role="group" aria-label="ルール切り替え">
+              <button class="rule active" data-rule="turf" type="button">ナワバリ</button>
+              <button class="rule" data-rule="tower" type="button">ガチヤグラ</button>
+            </div>
+            <small id="ruleHint">ナワバリ: タイマー終了時の塗り面積で勝敗</small>
+          </section>
+
+          <section class="online-box">
+            <p class="section-title">オンライン部屋</p>
+            <label>
+              ルームID
+              <input id="roomId" maxlength="16" value="ink-room" autocomplete="off">
+            </label>
+            <button id="joinRoom" type="button">入室 / 同期</button>
+            <button id="readyToggle" type="button">準備する</button>
+            <div id="roomPlayers" class="room-players"></div>
+            <small id="roomStatus">2人以上が準備完了で開始できます。</small>
+            <small>同じ端末の別タブで同じIDを使うと同期します。</small>
+          </section>
+
+          <section class="controls">
+            <p class="section-title">操作</p>
+            <span>WASD / 矢印: 移動</span>
+            <span>マウス: 照準</span>
+            <span>クリック / Space: メイン攻撃</span>
+            <span>Shift: サブウェポン</span>
+            <span>E: スペシャル</span>
+            <span>V: 視点変更</span>
+            <span>R: リロード</span>
+          </section>
+        </aside>
+
+        <section class="arena-wrap">
+          <canvas id="game" width="960" height="620" aria-label="【インクバトル】 game canvas"></canvas>
+          <div class="overlay">
+            <button id="startGame" class="primary large" type="button">バトル開始</button>
+            <button id="resetGame" type="button">リセット</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
